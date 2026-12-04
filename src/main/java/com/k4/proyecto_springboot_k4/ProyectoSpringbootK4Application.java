@@ -11,3 +11,16 @@ public class ProyectoSpringbootK4Application {
 	}
 
 }
+	@Configuration
+	public static class MyConfiguration{
+		@Bean
+		public WebMvcConfigurer corsConfigurer(){
+			return new WebMvcConfigurer() {
+				@Override
+				public void addCorsMappings(CorsRegistry registry) {
+					registry.addMapping("/**")
+							.allowedHeaders("HEAD", "GET", "POST", "DELETE", "PATCH");
+				}
+			};
+		}
+	}
